@@ -1,0 +1,126 @@
+58 congruent regular tetrahedra touching a regular tetrahedron
+An explicit configuration with rational coordinates (13 December 2026)
+
+1. Statement
+
+Let T be the regular tetrahedron with vertices
+    t0 = (1,1,1), t1 = (1,-1,-1), t2 = (-1,1,-1), t3 = (-1,-1,1)      (squared edge length 8).
+The file cert58.txt lists 58 tetrahedra P1..P58, one per line, as the 12 rational coordinates of their
+vertices. For this list, in exact rational arithmetic:
+  (a) every Pi has all six squared edge lengths equal to 8, so it is congruent to T;
+  (b) every Pi has a vertex equal to a vertex of T, and some plane weakly separates Pi from T
+      (n.x <= d on T, n.x >= d on Pi, n nonzero), so Pi touches T and their interiors are disjoint;
+  (c) for each of the 1653 pairs i < j some plane weakly separates Pi from Pj, so their interiors are disjoint.
+Hence the congruent kissing number (Newton number) of the regular tetrahedron satisfies tau_c(T) >= 58.
+Conjecture 2 of Lagarias and Zong (Notices AMS 59 (2012), 1540-1549) states tau_c(T) = 56.
+
+2. The configuration
+
+Every neighbour shares a vertex with T, and each is given by one line below:
+  F opposite_vertex k            : the mirror image of T in the face opposite t_k (4 neighbours);
+  E edge i j quaternion w x y z  : T turned about its edge t_i t_j (10 neighbours);
+  V vertex i quaternion w x y z  : T turned about its vertex t_i (44 neighbours).
+The lines are in the same order as the lines of cert58.txt; in each line of cert58.txt the vertices are the
+images of t0, t1, t2, t3 in this order.
+In the last two cases the neighbour is t_i + R(T - t_i) (for an E line either end of the edge gives the same
+tetrahedron, because R fixes both), where R is the rotation of the integer quaternion
+q = (w, x, y, z), that is, the matrix
+    R = M / (w^2+x^2+y^2+z^2),   where M is
+    [ w^2+x^2-y^2-z^2   2(xy-wz)          2(xz+wy)        ]
+    [ 2(xy+wz)          w^2-x^2+y^2-z^2   2(yz-wx)        ]
+    [ 2(xz-wy)          2(yz+wx)          w^2-x^2-y^2+z^2 ]
+This matrix is rational and exactly orthogonal, so (a) and the shared vertex hold by construction. For an
+edge sharer the quaternion has its vector part along the edge, so the edge is fixed exactly.
+
+V vertex 3 quaternion -3364081 -740625 9101719 -2300683
+F opposite_vertex 1
+V vertex 0 quaternion 3628584 8353669 -2724892 -3102347
+V vertex 0 quaternion -3415741 7389866 -5444870 2018908
+E edge 0 1 quaternion 3332982 0 6666755 6666755
+F opposite_vertex 2
+V vertex 0 quaternion 86800 2875306 -1695782 9425996
+F opposite_vertex 3
+V vertex 3 quaternion -2559842 -4868307 8187356 1647419
+V vertex 0 quaternion 48583 -1209150 2443259 9621127
+V vertex 0 quaternion -4457643 8941907 -180805 -372867
+V vertex 3 quaternion 5408087 3998697 -4463039 -5902906
+E edge 0 2 quaternion 3329663 6667584 0 6667584
+V vertex 3 quaternion 3453080 -4333173 8123314 1819785
+E edge 1 3 quaternion 3012463 6742591 0 -6742591
+E edge 2 3 quaternion 3293213 0 6676629 -6676629
+V vertex 0 quaternion 194178 -4780301 5771875 6617891
+V vertex 0 quaternion -178759 -1509309 9517726 2665132
+V vertex 3 quaternion -460437 913403 -1536630 9828146
+V vertex 0 quaternion -4472339 3350666 -4507800 6960672
+V vertex 3 quaternion -3830962 1297061 3902806 8271001
+E edge 1 3 quaternion 3300921 -6674725 0 6674725
+V vertex 3 quaternion 4135877 3406819 -1859230 8235980
+V vertex 3 quaternion -226644 -3401282 2560747 9045578
+V vertex 0 quaternion -930791 -6948815 7035437 1161990
+V vertex 3 quaternion -3378404 -5684606 6186729 -4242172
+E edge 0 3 quaternion 3332987 -6666753 -6666753 0
+E edge 2 3 quaternion 2962602 0 -6753628 6753628
+E edge 0 2 quaternion 2727202 -6803028 0 -6803028
+V vertex 3 quaternion -827187 8005769 -5695068 1670219
+F opposite_vertex 0
+V vertex 0 quaternion 1663818 -3221684 9061920 -2175789
+E edge 0 1 quaternion 2759217 0 -6796570 -6796570
+V vertex 0 quaternion 4902880 -3914273 7253741 2832573
+V vertex 3 quaternion 4608524 7880283 -3847171 -1364521
+V vertex 1 quaternion -3350861 9107644 736982 -2297696
+V vertex 2 quaternion -3550134 2763137 8392310 3054628
+V vertex 2 quaternion 3420709 5459001 7395624 -1950077
+V vertex 2 quaternion 73642 -1772558 -2817373 9429476
+V vertex 1 quaternion -2485731 8180446 4914897 1656874
+V vertex 2 quaternion 182353 2402494 1145997 9637503
+V vertex 2 quaternion 4455012 166453 8943567 371172
+V vertex 1 quaternion 5339080 -3998525 5963817 -4465301
+V vertex 1 quaternion 2582365 3568400 -1087826 8911484
+V vertex 2 quaternion 172950 5767821 4767372 6631327
+V vertex 2 quaternion -192524 9494795 1558094 2717380
+V vertex 1 quaternion 4856591 4333251 3951423 6482492
+V vertex 2 quaternion -599940 1801558 9656388 -1774437
+V vertex 1 quaternion -3844554 3854846 -1300236 8286673
+V vertex 1 quaternion 4028950 -1922209 -3521613 8226233
+V vertex 1 quaternion 5137149 1402502 4201983 -7347519
+V vertex 2 quaternion -926831 7038681 6942695 1181921
+V vertex 1 quaternion -3373698 6197890 5689779 -4222645
+E edge 1 2 quaternion 3332987 -6666753 6666753 0
+V vertex 1 quaternion 837820 5707511 8014351 -1578786
+V vertex 2 quaternion 1628506 9068866 3186325 -2225078
+V vertex 2 quaternion 4904407 7260406 3905549 2824887
+V vertex 1 quaternion -4972810 7522421 -1057114 4191283
+
+3. How it differs from Chen's cluster of 56
+
+In the cluster described by Lagarias and Zong, every edge of T carries two edge-sharing neighbours (five
+tetrahedra around each edge, counting T and the two face neighbours), and every vertex of T lies in 20
+tetrahedra, counting T. Here every vertex of T still lies in exactly 20 tetrahedra, so nothing exceeds the
+conjectured maximum of 20 at a point, but the two opposite edges t0t3 and t1t2 carry one edge sharer each.
+Counting the 19 neighbours at each of the four vertices gives 76 = 3*4 + 2E + V, where E and V are the
+numbers of edge sharers and single-vertex sharers, so the number of neighbours is 4 + E + V = 68 - E:
+E = 12 gives 56, E = 11 gives 57 (such a configuration was also found and checked), and E = 10 gives 58.
+Of the 654 pairs of neighbours that touch each other, 624 touch only at a vertex of T and 30 along a whole
+edge of T; no two neighbours touch anywhere else. Neighbours that do not touch are at least 1.78e-4 apart
+(edge of T = 2.83). Two neighbours that meet only at a vertex of T have a far smaller angular margin: the
+tightest pair (lines 1 and 26 of cert58.txt) would overlap after a turn of about 2e-7 radians about that
+vertex, so a floating-point check must resolve about 5e-7 in the coordinates.
+The exact check does not depend on this.
+
+4. How to check it
+
+check58.py (about 80 lines of Python, standard library only, fractions only) verifies (a), (c) and the
+meeting and weak separation in (b):
+    python3 check58.py cert58.txt 58
+It tries, for each pair, the usual candidate normals (the face normals of both tetrahedra and the nonzero
+cross products of their edges, at most 44) and accepts a pair when one of them gives a weakly separating
+plane. For (b) it requires that each Pi meets T and is weakly separated from it; the number of Pi with a
+vertex equal to a vertex of T is printed (58) and is not a condition of acceptance. It runs in a few seconds.
+Three other exact checkers written separately (one from the search stage, two by reviewing instances)
+accept the same file, and two methods that use no separating planes (the exact intersection of each pair
+has dimension below 3) agree.
+
+5. What is not claimed
+
+Nothing is claimed about 59 or about the true value of tau_c(T). The configuration was found by a numerical
+search and then rounded; no structural explanation is offered beyond the count in section 3.
